@@ -1,7 +1,323 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Trappy Curd</title>
-<style>body{font:16px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:0 auto;padding:1.2rem;color:#222}
-h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:1.8rem}a{color:#0b57d0}code{background:#f0f0f0;padding:0 .25em;border-radius:3px}
-li{margin:.3rem 0}footer{margin-top:2.5rem;font-size:.85rem;color:#666}</style></head><body>
-<h1>Trappy Curd</h1><p>Trappy Curd is a casual one-tap arcade game for iPhone and Android, starring a Hungarian curd dumpling (túrógombóc).</p><h2>Support</h2><p>Questions, problems or data requests: <a href="mailto:support@trappycurd.com">support@trappycurd.com</a>. Please include your Support ID (bottom of the game's Settings screen, tap to copy).</p><h2>Developer</h2><p>Illés Máté Csaba, egyéni vállalkozó (sole trader)<br>Zalaegerszeg, Hungary<br>Tax number: 92397262-1-40</p><h2>Legal</h2><ul><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="data-deletion.html">Delete your data</a></li></ul>
-<footer>&copy; Illés Máté Csaba (egyéni vállalkozó). Last updated: 19 October 2026.</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trappy Curd – a curd dumpling vs. a kitchen full of traps</title>
+<meta name="description" content="Trappy Curd is a free one-tap arcade game for iPhone and Android. Help a little Hungarian curd dumpling (túrógombóc) escape a kitchen full of traps.">
+<meta property="og:title" content="Trappy Curd">
+<meta property="og:description" content="Hold to fly, let go to fall, and don't touch the rolling pin. Free on the App Store.">
+<meta property="og:image" content="https://trappycurd.com/img/og.jpg">
+<meta property="og:url" content="https://trappycurd.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6818972786">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#8FD0F5; --sky-light:#D4EEFC;
+  --grass:#5DB33A; --grass-dark:#3E8E2A;
+  --soil:#6B4426; --soil-deep:#3F2715;
+  --curd:#F2C266; --curd-light:#FFE6A8;
+  --ink:#2B1D12; --white:#FFFFFF;
+  --px:4px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(var(--sky) 0, var(--sky-light) 900px, var(--sky-light));color:var(--ink);
+  font:400 1.0625rem/1.6 "Nunito",system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+.topbar{display:flex;justify-content:flex-end;padding:.9rem 0 .4rem}
+.langs{display:flex;gap:.4rem}
+.langs button{font:700 .95rem "Pixelify Sans",sans-serif;background:transparent;border:2px solid var(--ink);color:var(--ink);
+  padding:.2rem .6rem;cursor:pointer;border-radius:0}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+
+/* hero */
+.hero{padding-bottom:2.5rem}
+.hero-body>*{min-width:0}
+.banner{border:var(--px) solid var(--ink);box-shadow:8px 8px 0 var(--ink);image-rendering:auto;width:100%;max-width:1024px;margin:0 auto;background:var(--sky)}
+.hero-body{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;max-width:1024px;margin:2.2rem auto 0}
+.pitch{font:700 clamp(1.6rem,3.6vw,2.5rem)/1.15 "Pixelify Sans",sans-serif;margin:0 0 .6rem;max-width:22ch}
+.sub{margin:0 0 1.4rem;max-width:44ch}
+.stores{display:flex;flex-wrap:wrap;gap:.9rem}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:13rem;padding:.65rem 1.1rem;text-decoration:none;
+  border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-family:"Pixelify Sans",sans-serif;line-height:1.15;
+  transition:transform .08s ease, box-shadow .08s ease}
+.store small{font-size:.85rem;font-weight:500}
+.store b{font-size:1.3rem;font-weight:700}
+.store.apple{background:var(--curd);color:var(--ink)}
+.store.apple:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.store.apple:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.store.google[aria-disabled="true"]{background:var(--white);color:#6b5d50;border-style:dashed;box-shadow:none;cursor:default}
+.store.google.live{background:var(--grass);color:var(--white)}
+.store.google.live:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.free{font-size:.9rem;margin:.9rem 0 0;color:#4d3d2e}
+.qr{background:var(--white);border:3px solid var(--ink);padding:.8rem;width:11rem;text-align:center}
+.qr img{width:100%;height:auto;image-rendering:pixelated}
+.qr p{margin:.55rem 0 0;font:500 .95rem/1.2 "Pixelify Sans",sans-serif}
+
+/* features */
+.feature{display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem;align-items:center;padding-top:2.5rem;padding-bottom:2.5rem}
+.feature>*{min-width:0}
+.feature.flip{grid-template-columns:1.25fr 1fr}
+.feature.flip .shot{order:-1}
+.feature h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.15 "Pixelify Sans",sans-serif;margin:0 0 .9rem}
+.feature ul{margin:0;padding:0;list-style:none}
+.feature li{padding-left:1.6rem;position:relative;margin:.55rem 0}
+.feature li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;background:var(--curd);border:2px solid var(--ink)}
+.shot{border:var(--px) solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--ink)}
+
+/* ground */
+.ground{margin-top:3rem;color:var(--curd-light);background:var(--soil)}
+.ground::before{content:"";display:block;height:28px;background:
+  linear-gradient(var(--grass) 0 0) 0 8px/100% 12px no-repeat,
+  linear-gradient(var(--grass-dark) 0 0) 0 20px/100% 8px no-repeat,
+  repeating-linear-gradient(90deg,var(--grass) 0 16px,transparent 16px 24px,var(--grass) 24px 40px,transparent 40px 48px) 0 0/100% 8px no-repeat;
+  background-color:var(--sky-light)}
+.ground-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding:2.5rem 1rem 1.5rem;max-width:68rem;margin:0 auto}
+.ground h2{font:700 1.2rem "Pixelify Sans",sans-serif;color:var(--curd);margin:0 0 .6rem}
+.ground p,.ground li{font-size:.95rem;margin:.3rem 0}
+.ground ul{list-style:none;padding:0;margin:0}
+.ground a{color:var(--curd-light);text-underline-offset:3px}
+.bedrock{background:var(--soil-deep);color:#c9b08f;font-size:.85rem;text-align:center;padding:.9rem 1rem}
+
+@media (max-width:760px){
+  .hero-body,.feature,.feature.flip{grid-template-columns:1fr;gap:1.4rem}
+  .feature.flip .shot{order:0}
+  .qr{display:none}
+  .store{flex:1 1 100%}
+  .ground-inner{grid-template-columns:1fr;gap:1.4rem}
+  .banner,.shot{box-shadow:5px 5px 0 var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.store{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+    <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+    <button type="button" data-set-lang="hu" aria-pressed="false">HU</button>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1 class="visually-hidden">Trappy Curd</h1>
+  <img class="banner" src="img/hero.jpg" width="1024" height="500" data-i18n-alt="bannerAlt"
+       alt="Trappy Curd: a smiling curd dumpling jumps past coins, a rolling pin and a cheese grater">
+  <div class="hero-body">
+    <div>
+      <p class="pitch" data-i18n="pitch">A little curd dumpling. A kitchen full of traps.</p>
+      <p class="sub" data-i18n="sub">Hold to fly, let go to fall, and don't touch the rolling pin. A one-tap arcade game for iPhone and Android.</p>
+      <div class="stores">
+        <a class="store apple" href="https://apps.apple.com/app/id6818972786" rel="noopener">
+          <small data-i18n="appleSmall">Download on the</small>
+          <b>App Store</b>
+        </a>
+        <a class="store google" id="google" aria-disabled="true">
+          <small id="googleSmall" data-i18n="googleSoon">Coming soon to</small>
+          <b>Google Play</b>
+        </a>
+      </div>
+      <p class="free" data-i18n="free">Free to play, with optional in-app purchases.</p>
+    </div>
+    <div class="qr">
+      <img src="img/qr-get.svg" width="160" height="160" alt="QR code: trappycurd.com/get">
+      <p data-i18n="scan">Scan with your phone</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap feature">
+  <div>
+    <h2 data-i18n="f1Title">One finger, lots of trouble</h2>
+    <ul>
+      <li data-i18n="f1a">Every run starts by bursting through the castle wall.</li>
+      <li data-i18n="f1b">Dodge rolling pins, graters, forks, frying pans and incoming missiles.</li>
+      <li data-i18n="f1c">Grab coins, shields and boosts, and beat your best distance.</li>
+      <li data-i18n="f1d">Climb the global leaderboard.</li>
+    </ul>
+  </div>
+  <img class="shot" src="img/play.jpg" width="1200" height="554" loading="lazy" data-i18n-alt="playAlt"
+       alt="Gameplay: the curd flies past a rolling pin and a frying pan, collecting coins">
+</section>
+
+<section class="wrap feature flip">
+  <div>
+    <h2 data-i18n="f2Title">More than 50 curds to collect</h2>
+    <ul>
+      <li data-i18n="f2a">Wizard, ghost, dragon, pumpkin, robot and many more.</li>
+      <li data-i18n="f2b">Unlock them with coins, gems or a spin of the Lucky Wheel.</li>
+      <li data-i18n="f2c">Seasonal skins come back every spring, summer, autumn and winter.</li>
+      <li data-i18n="f2d">New quests every day and weekly rewards.</li>
+    </ul>
+  </div>
+  <img class="shot" src="img/skins.jpg" width="1200" height="554" loading="lazy" data-i18n-alt="skinsAlt"
+       alt="The Curd Closet: Bunny, Zombie, Witch and Pumpkin curd skins">
+</section>
+</main>
+
+<footer class="ground">
+  <div class="ground-inner">
+    <div>
+      <h2 data-i18n="supportTitle">Support</h2>
+      <p><span data-i18n="supportText">Questions, problems or data requests:</span> <a href="mailto:support@trappycurd.com">support@trappycurd.com</a></p>
+      <p data-i18n="supportId">Please include your Support ID (bottom of the game's Settings screen, tap to copy).</p>
+    </div>
+    <div>
+      <h2 data-i18n="devTitle">Developer</h2>
+      <p>Illés Máté Csaba, <span data-i18n="soleTrader">sole trader (egyéni vállalkozó)</span></p>
+      <p>Zalaegerszeg, <span data-i18n="hungary">Hungary</span></p>
+      <p><span data-i18n="taxNo">Tax number</span>: 92397262-1-40</p>
+    </div>
+    <div>
+      <h2 data-i18n="legalTitle">Legal</h2>
+      <ul>
+        <li><a href="privacy-policy.html" data-i18n="privacy">Privacy policy</a></li>
+        <li><a href="data-deletion.html" data-i18n="deletion">Delete your data</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="bedrock">&copy; 2026 Illés Máté Csaba. <span data-i18n="tm">App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.</span></p>
+</footer>
+
+<script>
+// Flip to true once the game is live on Google Play (also in get.html).
+const ANDROID_LIVE = false;
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.trappycurd.game";
+
+const T = {
+  en: {
+    pitch: "A little curd dumpling. A kitchen full of traps.",
+    sub: "Hold to fly, let go to fall, and don't touch the rolling pin. A one-tap arcade game for iPhone and Android.",
+    appleSmall: "Download on the", googleSoon: "Coming soon to", googleLive: "Get it on",
+    free: "Free to play, with optional in-app purchases.", scan: "Scan with your phone",
+    f1Title: "One finger, lots of trouble",
+    f1a: "Every run starts by bursting through the castle wall.",
+    f1b: "Dodge rolling pins, graters, forks, frying pans and incoming missiles.",
+    f1c: "Grab coins, shields and boosts, and beat your best distance.",
+    f1d: "Climb the global leaderboard.",
+    f2Title: "More than 50 curds to collect",
+    f2a: "Wizard, ghost, dragon, pumpkin, robot and many more.",
+    f2b: "Unlock them with coins, gems or a spin of the Lucky Wheel.",
+    f2c: "Seasonal skins come back every spring, summer, autumn and winter.",
+    f2d: "New quests every day and weekly rewards.",
+    supportTitle: "Support", supportText: "Questions, problems or data requests:",
+    supportId: "Please include your Support ID (bottom of the game's Settings screen, tap to copy).",
+    devTitle: "Developer", soleTrader: "sole trader (egyéni vállalkozó)", hungary: "Hungary", taxNo: "Tax number",
+    legalTitle: "Legal", privacy: "Privacy policy", deletion: "Delete your data",
+    tm: "App Store is a service mark of Apple Inc. Google Play is a trademark of Google LLC.",
+    bannerAlt: "Trappy Curd: a smiling curd dumpling jumps past coins, a rolling pin and a cheese grater",
+    playAlt: "Gameplay: the curd flies past a rolling pin and a frying pan, collecting coins",
+    skinsAlt: "The Curd Closet: Bunny, Zombie, Witch and Pumpkin curd skins"
+  },
+  de: {
+    pitch: "Ein kleiner Quarkknödel. Eine Küche voller Fallen.",
+    sub: "Gedrückt halten zum Fliegen, loslassen zum Fallen, und bloß nicht das Nudelholz berühren. Ein Ein-Finger-Arcade-Spiel für iPhone und Android.",
+    appleSmall: "Laden im", googleSoon: "Bald bei", googleLive: "Jetzt bei",
+    free: "Kostenlos spielbar, mit optionalen In-App-Käufen.", scan: "Mit dem Handy scannen",
+    f1Title: "Ein Finger, jede Menge Ärger",
+    f1a: "Jeder Lauf beginnt mit einem Sprung durch die Burgmauer.",
+    f1b: "Weiche Nudelhölzern, Reiben, Gabeln, Pfannen und anfliegenden Raketen aus.",
+    f1c: "Sammle Münzen, Schilde und Boosts und knacke deinen Distanzrekord.",
+    f1d: "Klettere in der weltweiten Bestenliste nach oben.",
+    f2Title: "Über 50 Knödel zum Sammeln",
+    f2a: "Zauberer, Geist, Drache, Kürbis, Roboter und viele mehr.",
+    f2b: "Schalte sie mit Münzen, Edelsteinen oder einem Dreh am Glücksrad frei.",
+    f2c: "Saisonale Skins kehren jeden Frühling, Sommer, Herbst und Winter zurück.",
+    f2d: "Jeden Tag neue Quests und wöchentliche Belohnungen.",
+    supportTitle: "Hilfe", supportText: "Fragen, Probleme oder Datenanfragen:",
+    supportId: "Bitte gib deine Support-ID an (unten in den Einstellungen des Spiels, zum Kopieren antippen).",
+    devTitle: "Entwickler", soleTrader: "Einzelunternehmer (egyéni vállalkozó)", hungary: "Ungarn", taxNo: "Steuernummer",
+    legalTitle: "Rechtliches", privacy: "Datenschutzerklärung (Englisch)", deletion: "Daten löschen (Englisch)",
+    tm: "App Store ist eine Dienstleistungsmarke von Apple Inc. Google Play ist eine Marke von Google LLC.",
+    bannerAlt: "Trappy Curd: ein lächelnder Quarkknödel springt an Münzen, einem Nudelholz und einer Reibe vorbei",
+    playAlt: "Spielszene: der Knödel fliegt an Nudelholz und Pfanne vorbei und sammelt Münzen",
+    skinsAlt: "Der Knödel-Kleiderschrank: Hase, Zombie, Hexe und Kürbis"
+  },
+  fr: {
+    pitch: "Une petite boulette de fromage blanc. Une cuisine pleine de pièges.",
+    sub: "Maintiens pour voler, relâche pour tomber, et ne touche surtout pas le rouleau à pâtisserie. Un jeu d'arcade à un doigt pour iPhone et Android.",
+    appleSmall: "Télécharger dans l'", googleSoon: "Bientôt sur", googleLive: "Disponible sur",
+    free: "Gratuit, avec achats intégrés facultatifs.", scan: "Scanne avec ton téléphone",
+    f1Title: "Un doigt, plein d'ennuis",
+    f1a: "Chaque partie commence en traversant le mur du château.",
+    f1b: "Esquive rouleaux à pâtisserie, râpes, fourchettes, poêles et missiles.",
+    f1c: "Ramasse pièces, boucliers et boosts, et bats ton record de distance.",
+    f1d: "Grimpe dans le classement mondial.",
+    f2Title: "Plus de 50 boulettes à collectionner",
+    f2a: "Sorcier, fantôme, dragon, citrouille, robot et bien d'autres.",
+    f2b: "Débloque-les avec des pièces, des gemmes ou un tour de roue de la chance.",
+    f2c: "Les skins de saison reviennent chaque printemps, été, automne et hiver.",
+    f2d: "De nouvelles quêtes chaque jour et des récompenses chaque semaine.",
+    supportTitle: "Aide", supportText: "Questions, problèmes ou demandes concernant tes données :",
+    supportId: "Indique ton identifiant de support (en bas de l'écran Paramètres du jeu, touche pour copier).",
+    devTitle: "Développeur", soleTrader: "entrepreneur individuel (egyéni vállalkozó)", hungary: "Hongrie", taxNo: "Numéro fiscal",
+    legalTitle: "Mentions légales", privacy: "Politique de confidentialité (en anglais)", deletion: "Supprimer tes données (en anglais)",
+    tm: "App Store est une marque de service d'Apple Inc. Google Play est une marque de Google LLC.",
+    bannerAlt: "Trappy Curd : une boulette souriante saute entre des pièces, un rouleau à pâtisserie et une râpe",
+    playAlt: "Partie en cours : la boulette vole entre un rouleau et une poêle en ramassant des pièces",
+    skinsAlt: "Le placard des boulettes : lapin, zombie, sorcière et citrouille"
+  },
+  hu: {
+    pitch: "Egy kis túrógombóc. Egy konyha tele csapdával.",
+    sub: "Tartsd lenyomva a repüléshez, engedd el a zuhanáshoz, és vigyázz a sodrófára! Egyujjas ügyességi játék iPhone-ra és Androidra.",
+    appleSmall: "Töltsd le az", googleSoon: "Hamarosan a", googleLive: "Szerezd be a",
+    free: "Ingyenes, opcionális alkalmazáson belüli vásárlásokkal.", scan: "Olvasd be a telefonoddal",
+    f1Title: "Egy ujj, rengeteg baj",
+    f1a: "Minden futam a várfal áttörésével kezdődik.",
+    f1b: "Kerüld ki a sodrófákat, reszelőket, villákat, serpenyőket és a rakétákat.",
+    f1c: "Gyűjts érméket, pajzsokat és gyorsítókat, és döntsd meg a rekordodat.",
+    f1d: "Törj előre a világranglistán.",
+    f2Title: "Több mint 50 gombóc gyűjthető",
+    f2a: "Varázsló, szellem, sárkány, tök, robot és még sok más.",
+    f2b: "Nyisd ki őket érmékkel, gyémántokkal vagy a szerencsekerékkel.",
+    f2c: "Az évszakos skinek minden tavasszal, nyáron, ősszel és télen visszatérnek.",
+    f2d: "Új küldetések minden nap és heti jutalmak.",
+    supportTitle: "Segítség", supportText: "Kérdés, hiba vagy adatkérés:",
+    supportId: "Kérjük, írd meg a Support ID-dat is (a játék Beállítások oldalának alján, koppints a másoláshoz).",
+    devTitle: "Fejlesztő", soleTrader: "egyéni vállalkozó", hungary: "Magyarország", taxNo: "Adószám",
+    legalTitle: "Jogi információk", privacy: "Adatvédelmi tájékoztató (angol)", deletion: "Adataid törlése (angol)",
+    tm: "Az App Store az Apple Inc. szolgáltatási védjegye. A Google Play a Google LLC védjegye.",
+    bannerAlt: "Trappy Curd: egy mosolygó túrógombóc ugrik érmék, egy sodrófa és egy reszelő mellett",
+    playAlt: "Játékmenet: a gombóc érméket gyűjtve repül el egy sodrófa és egy serpenyő mellett",
+    skinsAlt: "A gombóc-gardrób: nyuszi, zombi, boszorkány és tök skinek"
+  }
+};
+
+(function () {
+  const g = document.getElementById("google");
+  if (ANDROID_LIVE) {
+    g.href = PLAY_URL; g.rel = "noopener"; g.removeAttribute("aria-disabled"); g.classList.add("live");
+    document.getElementById("googleSmall").dataset.i18n = "googleLive";
+  }
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-set-lang]");
+  function setLang(l) {
+    if (!T[l]) l = "en";
+    root.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T[l][el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = T[l][el.dataset.i18nAlt]; });
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+    try { localStorage.setItem("tc-lang", l); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("tc-lang"); } catch (e) {}
+  setLang(saved || "en");   // English by default; a language the visitor picked is remembered
+  buttons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+})();
+</script>
+</body>
+</html>
