@@ -13,11 +13,15 @@ img{width:96px;height:96px;margin:0 auto 1rem;border:3px solid #2B1D12}
 a{display:inline-block;margin:.4rem;padding:.6rem 1rem;border:3px solid #2B1D12;background:#F2C266;color:#2B1D12;
   font-weight:700;text-decoration:none}
 a.off{background:#fff;border-style:dashed;pointer-events:none;color:#6b5d50}
+#invite{display:none;margin:0 auto 1rem;padding:.8rem 1rem;border:3px dashed #2B1D12;background:#fff;max-width:22rem}
+#code{display:block;font:700 1.6rem/1.2 ui-monospace,monospace;letter-spacing:.08em;margin:.3rem 0}
+#copy{font:700 1rem system-ui,sans-serif;padding:.4rem .9rem;border:3px solid #2B1D12;background:#9BD38A;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
   <img src="img/icon-192.png" alt="Trappy Curd icon">
+  <div id="invite"><span id="inviteText"></span><span id="code"></span><button id="copy" type="button"></button></div>
   <p id="msg">Opening the store…</p>
   <p>
     <a href="https://apps.apple.com/app/id6818972786">App Store</a>
@@ -35,7 +39,8 @@ const ua = navigator.userAgent || "";
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/i.test(ua);
 let lang = "en";
-try { lang = localStorage.getItem("tc-lang") || "en"; } catch (e) {}
+try { lang = localStorage.getItem("tc-lang") || ""; } catch (e) {}
+if (!lang) lang = ((navigator.language || "en").slice(0, 2)).toLowerCase();
 const M = {
   en: ["Trappy Curd is coming to Google Play very soon. Check back at trappycurd.com!", "Choose your store:", "Google Play (coming soon)"],
   de: ["Trappy Curd kommt sehr bald zu Google Play. Schau bald wieder auf trappycurd.com vorbei!", "Wähle deinen Store:", "Google Play (bald verfügbar)"],
@@ -43,13 +48,38 @@ const M = {
   hu: ["A Trappy Curd hamarosan érkezik a Google Playre. Nézz vissza a trappycurd.com oldalra!", "Válaszd ki az áruházat:", "Google Play (hamarosan)"]
 }[lang] || null;
 const L = M || ["Trappy Curd is coming to Google Play very soon. Check back at trappycurd.com!", "Choose your store:", "Google Play (coming soon)"];
+// Invite links: trappycurd.com/get?ref=CODE (from the game's "Invite friends" share text). Show the friend's code
+// before the store so it can be copied and entered in the game (Invite friends > "Got a code from a friend?").
+const INV = {
+  en: ["Your friend's invite code:", "Copy code", "Copied!", "Install the game, tap Invite friends and enter this code within 7 days - you both get free gems.", "Get the game:"],
+  de: ["Einladungscode deines Freundes:", "Code kopieren", "Kopiert!", "Installiere das Spiel, tippe auf Freunde einladen und gib den Code innerhalb von 7 Tagen ein - ihr bekommt beide gratis Edelsteine.", "Hol dir das Spiel:"],
+  fr: ["Code d'invitation de votre ami :", "Copier le code", "Copié !", "Installez le jeu, touchez Inviter des amis et entrez ce code dans les 7 jours - vous recevez tous les deux des gemmes gratuites.", "Obtenir le jeu :"],
+  hu: ["A barátod meghívókódja:", "Kód másolása", "Kimásolva!", "Telepítsd a játékot, koppints a Barátok meghívása gombra, és írd be ezt a kódot 7 napon belül - mindketten ingyen gyémánt gombócot kaptok.", "Töltsd le a játékot:"]
+}[lang] || null;
+const I = INV || ["Your friend's invite code:", "Copy code", "Copied!", "Install the game, tap Invite friends and enter this code within 7 days - you both get free gems.", "Get the game:"];
+let ref = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+if (ref.startsWith("CURD") && ref.length === 10) ref = ref.slice(4);
+if (!/^[A-HJ-NP-Z2-9]{6}$/.test(ref)) ref = "";
+
 const msg = document.getElementById("msg");
 const play = document.getElementById("play");
 
 if (ANDROID_LIVE) { play.href = PLAY; play.className = ""; play.textContent = "Google Play"; }
 else { play.textContent = L[2]; }
 
-if (isIOS) {
+if (ref) {
+  const code = "CURD-" + ref;
+  document.getElementById("invite").style.display = "block";
+  document.getElementById("inviteText").textContent = I[0];
+  document.getElementById("code").textContent = code;
+  const copy = document.getElementById("copy");
+  copy.textContent = I[1];
+  copy.onclick = () => {
+    const done = () => { copy.textContent = I[2]; };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done);
+  };
+  msg.textContent = I[3] + " " + I[4];
+} else if (isIOS) {
   location.replace(APP_STORE);
 } else if (isAndroid && ANDROID_LIVE) {
   location.replace(PLAY);
